@@ -1,4 +1,4 @@
-import type { Clerk } from '@clerk/clerk-js/no-rhc';
+import type { Clerk } from '@clerk/clerk-js';
 
 import {
   createClerkClient as _createClerkClient,
