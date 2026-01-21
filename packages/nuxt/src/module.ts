@@ -68,8 +68,8 @@ export default defineNuxtModule<ModuleOptions>({
           // NUXT_PUBLIC_CLERK_JS_URL env vars.
           jsUrl: options.clerkJSUrl,
           clerkJSVersion: options.clerkJSVersion,
-          // UI config: can be false, { url?, version? }, or undefined
-          ui: options.ui,
+          // prefetchUI config: can be false, { url?, version? }, or undefined
+          prefetchUI: options.prefetchUI,
           isSatellite: options.isSatellite,
           // Backend specific variables that are safe to share.
           // We want them to be overridable like the other public keys (e.g NUXT_PUBLIC_CLERK_PROXY_URL)
