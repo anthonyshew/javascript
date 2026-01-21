@@ -16,19 +16,14 @@ export const wrapWithClerkState = (data: any) => {
 };
 
 /**
- * Returns the clerk state object and observability headers to be injected into a context.
+ * Returns the prefetchUI config from environment variables.
  *
  * @internal
  */
-function getUiConfigFromEnv(): false | { url?: string; version?: string } | undefined {
-  const uiDisabled = getEnvVariable('CLERK_UI_DISABLED') === 'true';
-  if (uiDisabled) {
+function getPrefetchUIFromEnv(): boolean | undefined {
+  const prefetchUIDisabled = getEnvVariable('CLERK_PREFETCH_UI_DISABLED') === 'true';
+  if (prefetchUIDisabled) {
     return false;
-  }
-  const uiUrl = getEnvVariable('CLERK_UI_URL');
-  const uiVersion = getEnvVariable('CLERK_UI_VERSION');
-  if (uiUrl || uiVersion) {
-    return { url: uiUrl || undefined, version: uiVersion || undefined };
   }
   return undefined;
 }
@@ -49,7 +44,7 @@ export function getResponseClerkState(requestState: RequestState, additionalStat
     __clerk_debug: debugRequestState(requestState),
     __clerkJSUrl: getEnvVariable('CLERK_JS') || getEnvVariable('CLERK_JS_URL'),
     __clerkJSVersion: getEnvVariable('CLERK_JS_VERSION'),
-    __ui: getUiConfigFromEnv(),
+    __prefetchUI: getPrefetchUIFromEnv(),
     __telemetryDisabled: isTruthy(getEnvVariable('CLERK_TELEMETRY_DISABLED')),
     __telemetryDebug: isTruthy(getEnvVariable('CLERK_TELEMETRY_DEBUG')),
     __signInForceRedirectUrl:

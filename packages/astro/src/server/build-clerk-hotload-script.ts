@@ -1,4 +1,4 @@
-import { clerkJsScriptUrl, clerkUiScriptUrl, shouldLoadClerkUi } from '@clerk/shared/loadClerkJsScript';
+import { clerkJsScriptUrl, clerkUiScriptUrl, shouldPrefetchClerkUi } from '@clerk/shared/loadClerkJsScript';
 import type { APIContext } from 'astro';
 
 import { getSafeEnv } from './get-safe-env';
@@ -30,13 +30,11 @@ function buildClerkHotloadScript(locals: APIContext['locals']) {
   ${domain ? `data-clerk-domain="${domain}"` : ``}
   ></script>`;
 
-  if (!shouldLoadClerkUi(env.ui)) {
+  if (!shouldPrefetchClerkUi(env.prefetchUI)) {
     return clerkJsScript + '\n';
   }
 
   const clerkUiScriptSrc = clerkUiScriptUrl({
-    clerkUiUrl: typeof env.ui === 'object' ? env.ui.url : undefined,
-    clerkUiVersion: typeof env.ui === 'object' ? env.ui.version : undefined,
     domain,
     proxyUrl,
     publishableKey,

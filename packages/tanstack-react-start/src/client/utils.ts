@@ -28,7 +28,7 @@ export const pickFromClerkInitState = (
     __signUpFallbackRedirectUrl,
     __keylessClaimUrl,
     __keylessApiKeysUrl,
-    __ui,
+    __prefetchUI,
   } = clerkInitState || {};
 
   return {
@@ -41,7 +41,7 @@ export const pickFromClerkInitState = (
     signUpUrl: __signUpUrl,
     clerkJSUrl: __clerkJSUrl,
     clerkJSVersion: __clerkJSVersion,
-    ui: __ui,
+    prefetchUI: __prefetchUI,
     telemetry: {
       disabled: __telemetryDisabled,
       debug: __telemetryDebug,
@@ -67,6 +67,6 @@ export const mergeWithPublicEnvs = (restInitState: any) => {
     clerkJSUrl: restInitState.clerkJSUrl || envVars.clerkJsUrl,
     clerkJSVersion: restInitState.clerkJSVersion || envVars.clerkJsVersion,
     signInForceRedirectUrl: restInitState.signInForceRedirectUrl,
-    ui: restInitState.ui ?? envVars.ui,
+    prefetchUI: restInitState.prefetchUI ?? envVars.prefetchUI,
   };
 };

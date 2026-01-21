@@ -9,7 +9,7 @@ export {
   clerkUiScriptUrl,
   buildClerkUiScriptAttributes,
   setClerkJsLoadingErrorPackageName,
-  shouldLoadClerkUi,
+  shouldPrefetchClerkUi,
 } from '@clerk/shared/loadClerkJsScript';
 
 export type { Ui } from '@clerk/ui/internal';

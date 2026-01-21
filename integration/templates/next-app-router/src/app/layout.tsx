@@ -12,7 +12,7 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <ClerkProvider
-      ui={process.env.NEXT_PUBLIC_CLERK_UI_DISABLED === 'true' ? false : undefined}
+      prefetchUI={process.env.NEXT_PUBLIC_CLERK_PREFETCH_UI_DISABLED === 'true' ? false : undefined}
       appearance={{
         options: {
           showOptionalFields: true,

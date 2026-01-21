@@ -1,6 +1,6 @@
 import { inBrowser } from '@clerk/shared/browser';
 import { clerkEvents, createClerkEventBus } from '@clerk/shared/clerkEventBus';
-import { loadClerkJsScript, loadClerkUiScript, shouldLoadClerkUi } from '@clerk/shared/loadClerkJsScript';
+import { loadClerkJsScript, loadClerkUiScript, shouldPrefetchClerkUi } from '@clerk/shared/loadClerkJsScript';
 import type {
   __internal_AttemptToEnableEnvironmentSettingParams,
   __internal_AttemptToEnableEnvironmentSettingResult,
@@ -509,7 +509,7 @@ export class IsomorphicClerk implements IsomorphicLoadedClerk {
   }
 
   private async getClerkUiEntryChunk(): Promise<ClerkUiConstructor | undefined> {
-    if (!shouldLoadClerkUi(this.options.ui)) {
+    if (!shouldPrefetchClerkUi(this.options.prefetchUI)) {
       return undefined;
     }
 
@@ -517,12 +517,8 @@ export class IsomorphicClerk implements IsomorphicLoadedClerk {
       return this.options.clerkUiCtor;
     }
 
-    const uiOptions = this.options.ui && this.options.ui !== false ? this.options.ui : {};
-
     await loadClerkUiScript({
       ...this.options,
-      clerkUiVersion: uiOptions.version,
-      clerkUiUrl: uiOptions.url,
       publishableKey: this.#publishableKey,
       proxyUrl: this.proxyUrl,
       domain: this.domain,

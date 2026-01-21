@@ -5,9 +5,7 @@ interface InternalEnv {
   readonly PUBLIC_CLERK_PUBLISHABLE_KEY?: string;
   readonly PUBLIC_CLERK_JS_URL?: string;
   readonly PUBLIC_CLERK_JS_VERSION?: string;
-  readonly PUBLIC_CLERK_UI_DISABLED?: string;
-  readonly PUBLIC_CLERK_UI_URL?: string;
-  readonly PUBLIC_CLERK_UI_VERSION?: string;
+  readonly PUBLIC_CLERK_PREFETCH_UI_DISABLED?: string;
   readonly CLERK_API_KEY?: string;
   readonly CLERK_API_URL?: string;
   readonly CLERK_API_VERSION?: string;

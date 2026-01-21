@@ -8,26 +8,14 @@ export const requestHasAuthObject = (req: ExpressRequest): req is ExpressRequest
 };
 
 export const loadClientEnv = () => {
-  // Build ui config from env vars
-  const uiDisabled = process.env.CLERK_UI_DISABLED === 'true';
-  const uiUrl = process.env.CLERK_UI_URL;
-  const uiVersion = process.env.CLERK_UI_VERSION;
-
-  const getUiConfig = (): false | { url?: string; version?: string } | undefined => {
-    if (uiDisabled) {
-      return false;
-    }
-    if (uiUrl || uiVersion) {
-      return { url: uiUrl, version: uiVersion };
-    }
-    return undefined;
-  };
+  // Build prefetchUI config from env vars
+  const prefetchUIDisabled = process.env.CLERK_PREFETCH_UI_DISABLED === 'true';
 
   return {
     publishableKey: process.env.CLERK_PUBLISHABLE_KEY || '',
     clerkJSUrl: process.env.CLERK_JS || process.env.CLERK_JS_URL || '',
     clerkJSVersion: process.env.CLERK_JS_VERSION || '',
-    ui: getUiConfig(),
+    prefetchUI: prefetchUIDisabled ? false : undefined,
   };
 };
 

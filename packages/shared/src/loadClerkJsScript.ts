@@ -27,12 +27,12 @@ export type LoadClerkJsScriptOptions = {
 };
 
 /**
- * Determines whether the Clerk UI should be loaded based on the `ui` option.
- * @param ui - The ui option from ClerkProvider/options
- * @returns `true` if UI should be loaded, `false` if it should be skipped
+ * Determines whether the Clerk UI should be prefetched based on the `prefetchUI` option.
+ * @param prefetchUI - The prefetchUI option from ClerkProvider/options
+ * @returns `true` if UI should be prefetched, `false` if it should be skipped
  */
-export const shouldLoadClerkUi = (ui: false | { version?: string; url?: string } | undefined): boolean => {
-  return ui !== false;
+export const shouldPrefetchClerkUi = (prefetchUI: boolean | undefined): boolean => {
+  return prefetchUI !== false;
 };
 
 export type LoadClerkUiScriptOptions = {

@@ -32,12 +32,11 @@ type AstroClerkIntegrationParams<TUi extends Ui = Ui> = Without<
     clerkJSUrl?: string;
     clerkJSVersion?: string;
     /**
-     * Controls loading of the `@clerk/ui` script.
-     * - `false` - Skip loading the UI (for custom UIs using Control Components)
-     * - `{ version?, url? }` - Load UI with specific version or URL
-     * - `undefined` (default) - Load UI normally
+     * Controls prefetching of the `@clerk/ui` script.
+     * - `false` - Skip prefetching the UI (for custom UIs using Control Components)
+     * - `undefined` (default) - Prefetch UI normally
      */
-    ui?: false | { version?: string; url?: string };
+    prefetchUI?: boolean;
   };
 
 type AstroClerkCreateInstanceParams<TUi extends Ui = Ui> = AstroClerkIntegrationParams<TUi> & {

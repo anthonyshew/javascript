@@ -21,7 +21,7 @@ function createIntegration<Params extends HotloadAstroClerkIntegrationParams>() 
     // These are not provided when the "bundled" integration is used
     const clerkJSUrl = (params as any)?.clerkJSUrl as string | undefined;
     const clerkJSVersion = (params as any)?.clerkJSVersion as string | undefined;
-    const ui = (params as any)?.ui as false | { version?: string; url?: string } | undefined;
+    const prefetchUI = (params as any)?.prefetchUI as boolean | undefined;
 
     return {
       name: '@clerk/astro/integration',
@@ -58,9 +58,7 @@ function createIntegration<Params extends HotloadAstroClerkIntegrationParams>() 
                 ...buildEnvVarFromOption(domain, 'PUBLIC_CLERK_DOMAIN'),
                 ...buildEnvVarFromOption(clerkJSUrl, 'PUBLIC_CLERK_JS_URL'),
                 ...buildEnvVarFromOption(clerkJSVersion, 'PUBLIC_CLERK_JS_VERSION'),
-                ...buildEnvVarFromOption(ui === false, 'PUBLIC_CLERK_UI_DISABLED'),
-                ...buildEnvVarFromOption(typeof ui === 'object' ? ui.url : undefined, 'PUBLIC_CLERK_UI_URL'),
-                ...buildEnvVarFromOption(typeof ui === 'object' ? ui.version : undefined, 'PUBLIC_CLERK_UI_VERSION'),
+                ...buildEnvVarFromOption(prefetchUI === false, 'PUBLIC_CLERK_PREFETCH_UI_DISABLED'),
               },
 
               ssr: {

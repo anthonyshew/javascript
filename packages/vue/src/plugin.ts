@@ -4,7 +4,7 @@ import {
   loadClerkJsScript,
   type LoadClerkJsScriptOptions,
   loadClerkUiScript,
-  shouldLoadClerkUi,
+  shouldPrefetchClerkUi,
 } from '@clerk/shared/loadClerkJsScript';
 import type {
   Clerk,
@@ -83,17 +83,13 @@ export const clerkPlugin: Plugin<[PluginOptions]> = {
       void (async () => {
         try {
           const clerkPromise = loadClerkJsScript(options);
-          // Skip UI loading when ui={false}
-          const clerkUiCtorPromise = !shouldLoadClerkUi(pluginOptions.ui)
+          // Skip UI loading when prefetchUI={false}
+          const clerkUiCtorPromise = !shouldPrefetchClerkUi(pluginOptions.prefetchUI)
             ? Promise.resolve(undefined)
             : pluginOptions.clerkUiCtor
               ? Promise.resolve(pluginOptions.clerkUiCtor)
               : (async () => {
-                  await loadClerkUiScript({
-                    ...options,
-                    clerkUiUrl: typeof pluginOptions.ui === 'object' ? pluginOptions.ui.url : undefined,
-                    clerkUiVersion: typeof pluginOptions.ui === 'object' ? pluginOptions.ui.version : undefined,
-                  });
+                  await loadClerkUiScript(options);
                   if (!window.__internal_ClerkUiCtor) {
                     throw new Error('Failed to download latest Clerk UI. Contact support@clerk.com.');
                   }

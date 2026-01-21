@@ -11,7 +11,7 @@ import {
   loadClerkJsScript,
   loadClerkUiScript,
   setClerkJsLoadingErrorPackageName,
-  shouldLoadClerkUi,
+  shouldPrefetchClerkUi,
 } from '../loadClerkJsScript';
 import { loadScript } from '../loadScript';
 import { getMajorVersion } from '../versionSelector';
@@ -465,28 +465,16 @@ describe('buildClerkUiScriptAttributes()', () => {
   });
 });
 
-describe('shouldLoadClerkUi()', () => {
-  test('returns true when ui is undefined', () => {
-    expect(shouldLoadClerkUi(undefined)).toBe(true);
+describe('shouldPrefetchClerkUi()', () => {
+  test('returns true when prefetchUI is undefined', () => {
+    expect(shouldPrefetchClerkUi(undefined)).toBe(true);
   });
 
-  test('returns false when ui is false', () => {
-    expect(shouldLoadClerkUi(false)).toBe(false);
+  test('returns false when prefetchUI is false', () => {
+    expect(shouldPrefetchClerkUi(false)).toBe(false);
   });
 
-  test('returns true when ui has url option', () => {
-    expect(shouldLoadClerkUi({ url: 'https://custom.com/ui.js' })).toBe(true);
-  });
-
-  test('returns true when ui has version option', () => {
-    expect(shouldLoadClerkUi({ version: '1.0.0' })).toBe(true);
-  });
-
-  test('returns true when ui has both url and version options', () => {
-    expect(shouldLoadClerkUi({ url: 'https://custom.com/ui.js', version: '1.0.0' })).toBe(true);
-  });
-
-  test('returns true when ui is an empty object', () => {
-    expect(shouldLoadClerkUi({})).toBe(true);
+  test('returns true when prefetchUI is true', () => {
+    expect(shouldPrefetchClerkUi(true)).toBe(true);
   });
 });

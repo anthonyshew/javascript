@@ -3,15 +3,15 @@ import { expect, test } from '@playwright/test';
 import type { Application } from '../models/application';
 import { appConfigs } from '../presets';
 
-test.describe('ui disabled @nextjs', () => {
+test.describe('prefetchUI disabled @nextjs', () => {
   test.describe.configure({ mode: 'serial' });
   let app: Application;
 
   test.beforeAll(async () => {
     app = await appConfigs.next.appRouter.clone().commit();
     await app.setup();
-    // Use withEmailCodes but disable the UI
-    const env = appConfigs.envs.withEmailCodes.clone().setEnvVariable('public', 'CLERK_UI_DISABLED', 'true');
+    // Use withEmailCodes but disable the UI prefetching
+    const env = appConfigs.envs.withEmailCodes.clone().setEnvVariable('public', 'CLERK_PREFETCH_UI_DISABLED', 'true');
     await app.withEnv(env);
     await app.dev();
   });
@@ -20,7 +20,7 @@ test.describe('ui disabled @nextjs', () => {
     await app.teardown();
   });
 
-  test('does not inject clerk-ui script when ui is disabled', async ({ page }) => {
+  test('does not inject clerk-ui script when prefetchUI is disabled', async ({ page }) => {
     await page.goto(app.serverUrl);
 
     // Wait for clerk-js script to be present (ensures page has loaded)

@@ -2,7 +2,7 @@ import {
   loadClerkJsScript,
   loadClerkUiScript,
   setClerkJsLoadingErrorPackageName,
-  shouldLoadClerkUi,
+  shouldPrefetchClerkUi,
 } from '@clerk/shared/loadClerkJsScript';
 import type { ClerkOptions } from '@clerk/shared/types';
 import type { ClerkUiConstructor } from '@clerk/shared/ui';
@@ -112,12 +112,12 @@ async function getClerkJsEntryChunk<TUi extends Ui = Ui>(options?: AstroClerkCre
 /**
  * Gets the ClerkUI constructor, either from options or by loading the script.
  * Returns early if window.__internal_ClerkUiCtor already exists.
- * Returns undefined when ui={false} (no UI needed).
+ * Returns undefined when prefetchUI={false} (no UI needed).
  */
 async function getClerkUiEntryChunk<TUi extends Ui = Ui>(
   options?: AstroClerkCreateInstanceParams<TUi>,
 ): Promise<ClerkUiConstructor | undefined> {
-  if (!shouldLoadClerkUi(options?.ui)) {
+  if (!shouldPrefetchClerkUi(options?.prefetchUI)) {
     return undefined;
   }
 
@@ -125,11 +125,7 @@ async function getClerkUiEntryChunk<TUi extends Ui = Ui>(
     return options.clerkUiCtor;
   }
 
-  await loadClerkUiScript({
-    ...(options as any),
-    clerkUiUrl: typeof options?.ui === 'object' ? options.ui.url : undefined,
-    clerkUiVersion: typeof options?.ui === 'object' ? options.ui.version : undefined,
-  });
+  await loadClerkUiScript(options as any);
 
   if (!window.__internal_ClerkUiCtor) {
     throw new Error('Failed to download latest Clerk UI. Contact support@clerk.com.');

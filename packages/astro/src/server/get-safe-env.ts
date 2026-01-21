@@ -21,9 +21,7 @@ function getContextEnvVar(envVarName: keyof InternalEnv, contextOrLocals: Contex
  * @internal
  */
 function getSafeEnv(context: ContextOrLocals) {
-  const uiDisabled = getContextEnvVar('PUBLIC_CLERK_UI_DISABLED', context) === 'true';
-  const uiUrl = getContextEnvVar('PUBLIC_CLERK_UI_URL', context);
-  const uiVersion = getContextEnvVar('PUBLIC_CLERK_UI_VERSION', context);
+  const prefetchUIDisabled = getContextEnvVar('PUBLIC_CLERK_PREFETCH_UI_DISABLED', context) === 'true';
 
   return {
     domain: getContextEnvVar('PUBLIC_CLERK_DOMAIN', context),
@@ -36,7 +34,7 @@ function getSafeEnv(context: ContextOrLocals) {
     signUpUrl: getContextEnvVar('PUBLIC_CLERK_SIGN_UP_URL', context),
     clerkJsUrl: getContextEnvVar('PUBLIC_CLERK_JS_URL', context),
     clerkJsVersion: getContextEnvVar('PUBLIC_CLERK_JS_VERSION', context),
-    ui: uiDisabled ? (false as const) : uiUrl || uiVersion ? { url: uiUrl, version: uiVersion } : undefined,
+    prefetchUI: prefetchUIDisabled ? false : undefined,
     apiVersion: getContextEnvVar('CLERK_API_VERSION', context),
     apiUrl: getContextEnvVar('CLERK_API_URL', context),
     telemetryDisabled: isTruthy(getContextEnvVar('PUBLIC_CLERK_TELEMETRY_DISABLED', context)),
