@@ -39,6 +39,16 @@
         "types": "./dist/types/index.d.ts",
         "default": "./dist/clerk.js"
       }
+    },
+    "./no-rhc": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/clerk.no-rhc.mjs"
+      },
+      "require": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/clerk.no-rhc.js"
+      }
     }
   },
   "files": [
