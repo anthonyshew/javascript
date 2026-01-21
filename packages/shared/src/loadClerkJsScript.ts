@@ -14,7 +14,9 @@ export type LoadClerkJsScriptOptions = {
   publishableKey: string;
   clerkJSUrl?: string;
   /**
-   * @deprecated This option is no longer needed and will be ignored.
+   * Set to `'headless'` to skip loading the `@clerk/ui` script.
+   * Note: The separate headless build of clerk-js has been removed as it's
+   * now identical to the standard build. This option only controls UI loading.
    */
   clerkJSVariant?: 'headless' | '';
   clerkJSVersion?: string;

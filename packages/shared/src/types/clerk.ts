@@ -2398,8 +2398,8 @@ export type IsomorphicClerkOptions = Without<ClerkOptions, 'isSatellite'> & {
    */
   clerkJSUrl?: string;
   /**
-   * @deprecated This option is no longer needed. The headless variant has been removed
-   * as the standard clerk-js bundle no longer includes UI components.
+   * Set to `'headless'` to skip loading the `@clerk/ui` script. Use this when building
+   * custom UIs with Control Components and you don't need the prebuilt Clerk UI.
    */
   clerkJSVariant?: 'headless' | '';
   /**
