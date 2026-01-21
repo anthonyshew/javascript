@@ -35,28 +35,23 @@ describe('ClerkProvider', () => {
     });
   });
 
-  describe('ui', () => {
+  describe('prefetchUI', () => {
     const defaultProps = { publishableKey: 'test', children: '' };
 
-    it('accepts false to disable UI loading', () => {
-      expectTypeOf({ ...defaultProps, ui: false as const }).toMatchTypeOf<ClerkProviderProps>();
+    it('accepts false to disable UI prefetching', () => {
+      expectTypeOf({ ...defaultProps, prefetchUI: false as const }).toMatchTypeOf<ClerkProviderProps>();
     });
 
-    it('accepts undefined for default UI loading', () => {
-      expectTypeOf({ ...defaultProps, ui: undefined }).toMatchTypeOf<ClerkProviderProps>();
+    it('accepts undefined for default behavior', () => {
+      expectTypeOf({ ...defaultProps, prefetchUI: undefined }).toMatchTypeOf<ClerkProviderProps>();
     });
 
-    it('accepts object with url and version options', () => {
-      expectTypeOf({ ...defaultProps, ui: { url: 'https://custom.com/ui.js' } }).toMatchTypeOf<ClerkProviderProps>();
-      expectTypeOf({ ...defaultProps, ui: { version: '1.0.0' } }).toMatchTypeOf<ClerkProviderProps>();
-      expectTypeOf({
-        ...defaultProps,
-        ui: { url: 'https://custom.com/ui.js', version: '1.0.0' },
-      }).toMatchTypeOf<ClerkProviderProps>();
+    it('accepts true to explicitly enable UI prefetching', () => {
+      expectTypeOf({ ...defaultProps, prefetchUI: true as const }).toMatchTypeOf<ClerkProviderProps>();
     });
 
-    it('accepts empty object', () => {
-      expectTypeOf({ ...defaultProps, ui: {} }).toMatchTypeOf<ClerkProviderProps>();
+    it('rejects non-boolean values', () => {
+      expectTypeOf({ ...defaultProps, prefetchUI: 'test' }).not.toMatchTypeOf<ClerkProviderProps>();
     });
   });
 
