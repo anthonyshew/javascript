@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.121.1
+
+### Patch Changes
+
+- Updates keyless prompt content. ([#7636](https://github.com/clerk/javascript/pull/7636)) by [@alexcarpenter](https://github.com/alexcarpenter)
+
 ## 5.121.0
 
 ### Minor Changes

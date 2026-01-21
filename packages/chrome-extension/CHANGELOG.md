@@ -1,5 +1,12 @@
 # Change Log
 
+## 2.8.20
+
+### Patch Changes
+
+- Updated dependencies [[`ddf519b`](https://github.com/clerk/javascript/commit/ddf519b0528aebd952350da40738a066afc1953b)]:
+  - @clerk/clerk-js@5.121.1
+
 ## 2.8.19
 
 ### Patch Changes
