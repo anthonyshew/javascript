@@ -31,7 +31,6 @@ function createIntegration<Params extends HotloadAstroClerkIntegrationParams>() 
             logger.error('Missing adapter, please update your Astro config to use one.');
           }
 
-
           const internalParams: ClerkOptions = {
             ...params,
             sdkMetadata: {

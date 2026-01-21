@@ -412,16 +412,7 @@ const prodConfig = ({ mode, env, analysis }) => {
     return [clerkBrowser];
   }
 
-  return [
-    clerkBrowser,
-    clerkLegacyBrowser,
-    clerkNative,
-    clerkCHIPS,
-    clerkEsm,
-    clerkEsmNoRHC,
-    clerkCjs,
-    clerkCjsNoRHC,
-  ];
+  return [clerkBrowser, clerkLegacyBrowser, clerkNative, clerkCHIPS, clerkEsm, clerkEsmNoRHC, clerkCjs, clerkCjsNoRHC];
 };
 
 /**
