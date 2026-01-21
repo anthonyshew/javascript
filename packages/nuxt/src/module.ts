@@ -64,12 +64,12 @@ export default defineNuxtModule<ModuleOptions>({
           signUpForceRedirectUrl: options.signUpForceRedirectUrl,
           signUpUrl: options.signUpUrl,
           domain: options.domain,
-          // Using jsUrl/uiUrl instead of clerkJSUrl/clerkUiUrl to support
-          // NUXT_PUBLIC_CLERK_JS_URL and NUXT_PUBLIC_CLERK_UI_URL env vars.
+          // Using jsUrl instead of clerkJSUrl to support
+          // NUXT_PUBLIC_CLERK_JS_URL env vars.
           jsUrl: options.clerkJSUrl,
-          uiUrl: options.clerkUiUrl,
-          clerkJSVariant: options.clerkJSVariant,
           clerkJSVersion: options.clerkJSVersion,
+          // UI config: can be false, { url?, version? }, or undefined
+          ui: options.ui,
           isSatellite: options.isSatellite,
           // Backend specific variables that are safe to share.
           // We want them to be overridable like the other public keys (e.g NUXT_PUBLIC_CLERK_PROXY_URL)

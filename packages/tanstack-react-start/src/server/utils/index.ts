@@ -20,6 +20,19 @@ export const wrapWithClerkState = (data: any) => {
  *
  * @internal
  */
+function getUiConfigFromEnv(): false | { url?: string; version?: string } | undefined {
+  const uiDisabled = getEnvVariable('CLERK_UI_DISABLED') === 'true';
+  if (uiDisabled) {
+    return false;
+  }
+  const uiUrl = getEnvVariable('CLERK_UI_URL');
+  const uiVersion = getEnvVariable('CLERK_UI_VERSION');
+  if (uiUrl || uiVersion) {
+    return { url: uiUrl || undefined, version: uiVersion || undefined };
+  }
+  return undefined;
+}
+
 export function getResponseClerkState(requestState: RequestState, additionalStateOptions: AdditionalStateOptions = {}) {
   const { reason, message, isSignedIn, ...rest } = requestState;
 
@@ -35,8 +48,8 @@ export function getResponseClerkState(requestState: RequestState, additionalStat
     __afterSignUpUrl: requestState.afterSignUpUrl,
     __clerk_debug: debugRequestState(requestState),
     __clerkJSUrl: getEnvVariable('CLERK_JS') || getEnvVariable('CLERK_JS_URL'),
-    __clerkUiUrl: getEnvVariable('CLERK_UI_URL'),
     __clerkJSVersion: getEnvVariable('CLERK_JS_VERSION'),
+    __ui: getUiConfigFromEnv(),
     __telemetryDisabled: isTruthy(getEnvVariable('CLERK_TELEMETRY_DISABLED')),
     __telemetryDebug: isTruthy(getEnvVariable('CLERK_TELEMETRY_DEBUG')),
     __signInForceRedirectUrl:

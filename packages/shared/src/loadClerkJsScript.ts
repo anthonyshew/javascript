@@ -13,12 +13,6 @@ const errorThrower = buildErrorThrower({ packageName: '@clerk/shared' });
 export type LoadClerkJsScriptOptions = {
   publishableKey: string;
   clerkJSUrl?: string;
-  /**
-   * Set to `'headless'` to skip loading the `@clerk/ui` script.
-   * Note: The separate headless build of clerk-js has been removed as it's
-   * now identical to the standard build. This option only controls UI loading.
-   */
-  clerkJSVariant?: 'headless' | '';
   clerkJSVersion?: string;
   sdkMetadata?: SDKMetadata;
   proxyUrl?: string;
@@ -30,6 +24,15 @@ export type LoadClerkJsScriptOptions = {
    * @default 15000 (15 seconds)
    */
   scriptLoadTimeout?: number;
+};
+
+/**
+ * Determines whether the Clerk UI should be loaded based on the `ui` option.
+ * @param ui - The ui option from ClerkProvider/options
+ * @returns `true` if UI should be loaded, `false` if it should be skipped
+ */
+export const shouldLoadClerkUi = (ui: false | { version?: string; url?: string } | undefined): boolean => {
+  return ui !== false;
 };
 
 export type LoadClerkUiScriptOptions = {

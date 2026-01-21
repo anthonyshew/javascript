@@ -35,14 +35,28 @@ describe('ClerkProvider', () => {
     });
   });
 
-  describe('clerkJSVariant', () => {
+  describe('ui', () => {
     const defaultProps = { publishableKey: 'test', children: '' };
 
-    it('is either headless or empty', () => {
-      expectTypeOf({ ...defaultProps, clerkJSVariant: 'headless' as const }).toMatchTypeOf<ClerkProviderProps>();
-      expectTypeOf({ ...defaultProps, clerkJSVariant: '' as const }).toMatchTypeOf<ClerkProviderProps>();
-      expectTypeOf({ ...defaultProps, clerkJSVariant: undefined }).toMatchTypeOf<ClerkProviderProps>();
-      expectTypeOf({ ...defaultProps, clerkJSVariant: 'test' }).not.toMatchTypeOf<ClerkProviderProps>();
+    it('accepts false to disable UI loading', () => {
+      expectTypeOf({ ...defaultProps, ui: false as const }).toMatchTypeOf<ClerkProviderProps>();
+    });
+
+    it('accepts undefined for default UI loading', () => {
+      expectTypeOf({ ...defaultProps, ui: undefined }).toMatchTypeOf<ClerkProviderProps>();
+    });
+
+    it('accepts object with url and version options', () => {
+      expectTypeOf({ ...defaultProps, ui: { url: 'https://custom.com/ui.js' } }).toMatchTypeOf<ClerkProviderProps>();
+      expectTypeOf({ ...defaultProps, ui: { version: '1.0.0' } }).toMatchTypeOf<ClerkProviderProps>();
+      expectTypeOf({
+        ...defaultProps,
+        ui: { url: 'https://custom.com/ui.js', version: '1.0.0' },
+      }).toMatchTypeOf<ClerkProviderProps>();
+    });
+
+    it('accepts empty object', () => {
+      expectTypeOf({ ...defaultProps, ui: {} }).toMatchTypeOf<ClerkProviderProps>();
     });
   });
 

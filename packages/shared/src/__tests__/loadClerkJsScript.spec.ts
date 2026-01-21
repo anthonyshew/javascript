@@ -11,6 +11,7 @@ import {
   loadClerkJsScript,
   loadClerkUiScript,
   setClerkJsLoadingErrorPackageName,
+  shouldLoadClerkUi,
 } from '../loadClerkJsScript';
 import { loadScript } from '../loadScript';
 import { getMajorVersion } from '../versionSelector';
@@ -162,13 +163,6 @@ describe('clerkJsScriptUrl()', () => {
 
   test('constructs URL correctly for production key', () => {
     const result = clerkJsScriptUrl({ publishableKey: mockProdPublishableKey });
-    expect(result).toBe(`https://example.clerk.com/npm/@clerk/clerk-js@${jsPackageMajorVersion}/dist/clerk.browser.js`);
-  });
-
-  test('clerkJSVariant does not affect URL (headless build removed)', () => {
-    const result = clerkJsScriptUrl({ publishableKey: mockProdPublishableKey, clerkJSVariant: 'headless' });
-    // The separate headless build has been removed - always returns standard browser bundle
-    // clerkJSVariant is still used to control UI loading, but not the clerk-js URL
     expect(result).toBe(`https://example.clerk.com/npm/@clerk/clerk-js@${jsPackageMajorVersion}/dist/clerk.browser.js`);
   });
 
@@ -468,5 +462,31 @@ describe('buildClerkUiScriptAttributes()', () => {
   ])('returns correct attributes with %s', (_, input, expected) => {
     // @ts-ignore input loses correct type because of empty object
     expect(buildClerkUiScriptAttributes(input)).toEqual(expected);
+  });
+});
+
+describe('shouldLoadClerkUi()', () => {
+  test('returns true when ui is undefined', () => {
+    expect(shouldLoadClerkUi(undefined)).toBe(true);
+  });
+
+  test('returns false when ui is false', () => {
+    expect(shouldLoadClerkUi(false)).toBe(false);
+  });
+
+  test('returns true when ui has url option', () => {
+    expect(shouldLoadClerkUi({ url: 'https://custom.com/ui.js' })).toBe(true);
+  });
+
+  test('returns true when ui has version option', () => {
+    expect(shouldLoadClerkUi({ version: '1.0.0' })).toBe(true);
+  });
+
+  test('returns true when ui has both url and version options', () => {
+    expect(shouldLoadClerkUi({ url: 'https://custom.com/ui.js', version: '1.0.0' })).toBe(true);
+  });
+
+  test('returns true when ui is an empty object', () => {
+    expect(shouldLoadClerkUi({})).toBe(true);
   });
 });

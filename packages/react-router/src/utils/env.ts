@@ -7,6 +7,21 @@ export const getPublicEnvVariables = (context: AppLoadContext | undefined) => {
     return getEnvVariable(`VITE_${name}`, context) || getEnvVariable(name, context);
   };
 
+  // Build ui config from env vars
+  const uiDisabled = getValue('CLERK_UI_DISABLED') === 'true';
+  const uiUrl = getValue('CLERK_UI_URL');
+  const uiVersion = getValue('CLERK_UI_VERSION');
+
+  const getUiConfig = (): false | { url?: string; version?: string } | undefined => {
+    if (uiDisabled) {
+      return false;
+    }
+    if (uiUrl || uiVersion) {
+      return { url: uiUrl || undefined, version: uiVersion || undefined };
+    }
+    return undefined;
+  };
+
   return {
     publishableKey: getValue('CLERK_PUBLISHABLE_KEY'),
     domain: getValue('CLERK_DOMAIN'),
@@ -15,9 +30,8 @@ export const getPublicEnvVariables = (context: AppLoadContext | undefined) => {
     signInUrl: getValue('CLERK_SIGN_IN_URL'),
     signUpUrl: getValue('CLERK_SIGN_UP_URL'),
     clerkJsUrl: getValue('CLERK_JS_URL'),
-    clerkUiUrl: getValue('CLERK_UI_URL'),
-    clerkJsVariant: getValue('CLERK_JS_VARIANT') as '' | 'headless' | undefined,
     clerkJsVersion: getValue('CLERK_JS_VERSION'),
+    ui: getUiConfig(),
     telemetryDisabled: isTruthy(getValue('CLERK_TELEMETRY_DISABLED')),
     telemetryDebug: isTruthy(getValue('CLERK_TELEMETRY_DEBUG')),
     signInForceRedirectUrl: getValue('CLERK_SIGN_IN_FORCE_REDIRECT_URL'),

@@ -62,8 +62,8 @@ function ClerkProviderBase<TUi extends Ui = Ui>({ children, ...rest }: ClerkProv
     __signInFallbackRedirectUrl,
     __signUpFallbackRedirectUrl,
     __clerkJSUrl,
-    __clerkUiUrl,
     __clerkJSVersion,
+    __ui,
     __telemetryDisabled,
     __telemetryDebug,
   } = clerkState?.__internal_clerk_state || {};
@@ -90,8 +90,8 @@ function ClerkProviderBase<TUi extends Ui = Ui>({ children, ...rest }: ClerkProv
     signInFallbackRedirectUrl: __signInFallbackRedirectUrl,
     signUpFallbackRedirectUrl: __signUpFallbackRedirectUrl,
     clerkJSUrl: __clerkJSUrl,
-    clerkUiUrl: __clerkUiUrl,
     clerkJSVersion: __clerkJSVersion,
+    ui: __ui,
     telemetry: {
       disabled: __telemetryDisabled,
       debug: __telemetryDebug,
@@ -99,13 +99,13 @@ function ClerkProviderBase<TUi extends Ui = Ui>({ children, ...rest }: ClerkProv
   };
 
   return (
-    <ClerkReactRouterOptionsProvider options={mergedProps}>
+    <ClerkReactRouterOptionsProvider options={mergedProps as any}>
       <ReactClerkProvider
         routerPush={(to: string) => awaitableNavigateRef.current?.(to)}
         routerReplace={(to: string) => awaitableNavigateRef.current?.(to, { replace: true })}
         initialState={__clerk_ssr_state}
         sdkMetadata={SDK_METADATA}
-        {...mergedProps}
+        {...(mergedProps as any)}
         {...restProps}
       >
         {children}

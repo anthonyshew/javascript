@@ -3,14 +3,42 @@ import { isTruthy } from '@clerk/shared/underscore';
 import { SDK_METADATA } from '../server/constants';
 import type { NextClerkProviderProps } from '../types';
 
+function getUiConfigFromEnvAndProps(
+  propsUi: NextClerkProviderProps['ui'],
+): false | { url?: string; version?: string } | undefined {
+  // Props take precedence
+  if (propsUi === false) {
+    return false;
+  }
+
+  // Check env var for disabled
+  if (process.env.NEXT_PUBLIC_CLERK_UI_DISABLED === 'true') {
+    return false;
+  }
+
+  const envUrl = process.env.NEXT_PUBLIC_CLERK_UI_URL;
+  const envVersion = process.env.NEXT_PUBLIC_CLERK_UI_VERSION;
+
+  // Merge prop values with env fallbacks
+  const url = propsUi?.url || envUrl;
+  const version = propsUi?.version || envVersion;
+
+  // Return undefined if no values set, otherwise return config object
+  if (!url && !version) {
+    return undefined;
+  }
+
+  return { url, version };
+}
+
 // @ts-ignore - https://github.com/microsoft/TypeScript/issues/47663
 export const mergeNextClerkPropsWithEnv = (props: Omit<NextClerkProviderProps, 'children'>): any => {
   return {
     ...props,
     publishableKey: props.publishableKey || process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || '',
     clerkJSUrl: props.clerkJSUrl || process.env.NEXT_PUBLIC_CLERK_JS_URL,
-    clerkUiUrl: (props as any).clerkUiUrl || process.env.NEXT_PUBLIC_CLERK_UI_URL,
     clerkJSVersion: props.clerkJSVersion || process.env.NEXT_PUBLIC_CLERK_JS_VERSION,
+    ui: getUiConfigFromEnvAndProps(props.ui),
     proxyUrl: props.proxyUrl || process.env.NEXT_PUBLIC_CLERK_PROXY_URL || '',
     domain: props.domain || process.env.NEXT_PUBLIC_CLERK_DOMAIN || '',
     isSatellite: props.isSatellite || isTruthy(process.env.NEXT_PUBLIC_CLERK_IS_SATELLITE),

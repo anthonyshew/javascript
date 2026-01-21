@@ -30,12 +30,14 @@ type AstroClerkIntegrationParams<TUi extends Ui = Ui> = Without<
   MultiDomainAndOrProxyPrimitives & {
     appearance?: Appearance<TUi>;
     clerkJSUrl?: string;
-    clerkJSVariant?: 'headless' | '';
     clerkJSVersion?: string;
     /**
-     * The URL that `@clerk/ui` should be hot-loaded from.
+     * Controls loading of the `@clerk/ui` script.
+     * - `false` - Skip loading the UI (for custom UIs using Control Components)
+     * - `{ version?, url? }` - Load UI with specific version or URL
+     * - `undefined` (default) - Load UI normally
      */
-    clerkUiUrl?: string;
+    ui?: false | { version?: string; url?: string };
   };
 
 type AstroClerkCreateInstanceParams<TUi extends Ui = Ui> = AstroClerkIntegrationParams<TUi> & {

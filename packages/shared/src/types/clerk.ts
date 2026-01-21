@@ -2398,18 +2398,9 @@ export type IsomorphicClerkOptions = Without<ClerkOptions, 'isSatellite'> & {
    */
   clerkJSUrl?: string;
   /**
-   * Set to `'headless'` to skip loading the `@clerk/ui` script. Use this when building
-   * custom UIs with Control Components and you don't need the prebuilt Clerk UI.
-   */
-  clerkJSVariant?: 'headless' | '';
-  /**
    * The npm version for `@clerk/clerk-js`.
    */
   clerkJSVersion?: string;
-  /**
-   * The URL that `@clerk/ui` should be hot-loaded from.
-   */
-  clerkUiUrl?: string;
   /**
    * The Clerk Publishable Key for your instance. This can be found on the [API keys](https://dashboard.clerk.com/last-active?path=api-keys) page in the Clerk Dashboard.
    */
@@ -2419,11 +2410,12 @@ export type IsomorphicClerkOptions = Without<ClerkOptions, 'isSatellite'> & {
    */
   nonce?: string;
   /**
-   * @internal
-   * This is a structural-only type for the `ui` object that can be passed
-   * to Clerk.load() and ClerkProvider
+   * Controls loading of the `@clerk/ui` script.
+   * - `false` - Skip loading the UI (for custom UIs using Control Components)
+   * - `{ version?, url? }` - Load UI with specific version or URL
+   * - `undefined` (default) - Load UI normally
    */
-  ui?: { version: string; url?: string };
+  ui?: false | { version?: string; url?: string };
 } & MultiDomainAndOrProxy;
 
 export interface LoadedClerk extends Clerk {

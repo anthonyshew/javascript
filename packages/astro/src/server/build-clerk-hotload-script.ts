@@ -1,20 +1,20 @@
-import { clerkJsScriptUrl, clerkUiScriptUrl } from '@clerk/shared/loadClerkJsScript';
+import { clerkJsScriptUrl, clerkUiScriptUrl, shouldLoadClerkUi } from '@clerk/shared/loadClerkJsScript';
 import type { APIContext } from 'astro';
 
 import { getSafeEnv } from './get-safe-env';
 
 function buildClerkHotloadScript(locals: APIContext['locals']) {
+  const env = getSafeEnv(locals);
   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-  const publishableKey = getSafeEnv(locals).pk!;
+  const publishableKey = env.pk!;
   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-  const proxyUrl = getSafeEnv(locals).proxyUrl!;
+  const proxyUrl = env.proxyUrl!;
   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-  const domain = getSafeEnv(locals).domain!;
-  const clerkJsVariant = getSafeEnv(locals).clerkJsVariant;
+  const domain = env.domain!;
+
   const clerkJsScriptSrc = clerkJsScriptUrl({
-    clerkJSUrl: getSafeEnv(locals).clerkJsUrl,
-    clerkJSVariant: clerkJsVariant,
-    clerkJSVersion: getSafeEnv(locals).clerkJsVersion,
+    clerkJSUrl: env.clerkJsUrl,
+    clerkJSVersion: env.clerkJsVersion,
     domain,
     proxyUrl,
     publishableKey,
@@ -30,13 +30,13 @@ function buildClerkHotloadScript(locals: APIContext['locals']) {
   ${domain ? `data-clerk-domain="${domain}"` : ``}
   ></script>`;
 
-  // Skip clerk-ui script for headless variant
-  if (clerkJsVariant === 'headless') {
+  if (!shouldLoadClerkUi(env.ui)) {
     return clerkJsScript + '\n';
   }
 
   const clerkUiScriptSrc = clerkUiScriptUrl({
-    clerkUiUrl: getSafeEnv(locals).clerkUiUrl,
+    clerkUiUrl: typeof env.ui === 'object' ? env.ui.url : undefined,
+    clerkUiVersion: typeof env.ui === 'object' ? env.ui.version : undefined,
     domain,
     proxyUrl,
     publishableKey,

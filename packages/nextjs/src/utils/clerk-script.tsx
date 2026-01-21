@@ -4,6 +4,7 @@ import {
   buildClerkUiScriptAttributes,
   clerkJsScriptUrl,
   clerkUiScriptUrl,
+  shouldLoadClerkUi,
 } from '@clerk/react/internal';
 import NextScript from 'next/script';
 import React from 'react';
@@ -43,7 +44,7 @@ function ClerkScript(props: ClerkScriptProps) {
 }
 
 export function ClerkScripts({ router }: { router: ClerkScriptProps['router'] }) {
-  const { publishableKey, clerkJSUrl, clerkJSVersion, clerkJSVariant, nonce, clerkUiUrl, ui } = useClerkNextOptions();
+  const { publishableKey, clerkJSUrl, clerkJSVersion, nonce, ui } = useClerkNextOptions();
   const { domain, proxyUrl } = useClerk();
 
   if (!publishableKey) {
@@ -54,12 +55,11 @@ export function ClerkScripts({ router }: { router: ClerkScriptProps['router'] })
     publishableKey,
     clerkJSUrl,
     clerkJSVersion,
-    clerkJSVariant,
     nonce,
     domain,
     proxyUrl,
-    clerkUiVersion: ui?.version,
-    clerkUiUrl: ui?.url || clerkUiUrl,
+    clerkUiVersion: typeof ui === 'object' ? ui.version : undefined,
+    clerkUiUrl: typeof ui === 'object' ? ui.url : undefined,
   };
 
   return (
@@ -70,7 +70,7 @@ export function ClerkScripts({ router }: { router: ClerkScriptProps['router'] })
         dataAttribute='data-clerk-js-script'
         router={router}
       />
-      {clerkJSVariant !== 'headless' && (
+      {shouldLoadClerkUi(ui) && (
         <ClerkScript
           scriptUrl={clerkUiScriptUrl(opts)}
           attributes={buildClerkUiScriptAttributes(opts)}
