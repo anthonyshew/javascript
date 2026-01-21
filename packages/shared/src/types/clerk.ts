@@ -2398,7 +2398,8 @@ export type IsomorphicClerkOptions = Without<ClerkOptions, 'isSatellite'> & {
    */
   clerkJSUrl?: string;
   /**
-   * If your web application only uses [Control Components](https://clerk.com/docs/reference/components/overview#control-components), you can set this value to `'headless'` and load a minimal ClerkJS bundle for optimal page performance.
+   * @deprecated This option is no longer needed. The headless variant has been removed
+   * as the standard clerk-js bundle no longer includes UI components.
    */
   clerkJSVariant?: 'headless' | '';
   /**

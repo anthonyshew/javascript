@@ -13,6 +13,9 @@ const errorThrower = buildErrorThrower({ packageName: '@clerk/shared' });
 export type LoadClerkJsScriptOptions = {
   publishableKey: string;
   clerkJSUrl?: string;
+  /**
+   * @deprecated This option is no longer needed and will be ignored.
+   */
   clerkJSVariant?: 'headless' | '';
   clerkJSVersion?: string;
   sdkMetadata?: SDKMetadata;
@@ -216,16 +219,15 @@ export const loadClerkUiScript = async (opts?: LoadClerkUiScriptOptions): Promis
 };
 
 export const clerkJsScriptUrl = (opts: LoadClerkJsScriptOptions) => {
-  const { clerkJSUrl, clerkJSVariant, clerkJSVersion, proxyUrl, domain, publishableKey } = opts;
+  const { clerkJSUrl, clerkJSVersion, proxyUrl, domain, publishableKey } = opts;
 
   if (clerkJSUrl) {
     return clerkJSUrl;
   }
 
   const scriptHost = buildScriptHost({ publishableKey, proxyUrl, domain });
-  const variant = clerkJSVariant ? `${clerkJSVariant.replace(/\.+$/, '')}.` : '';
   const version = versionSelector(clerkJSVersion);
-  return `https://${scriptHost}/npm/@clerk/clerk-js@${version}/dist/clerk.${variant}browser.js`;
+  return `https://${scriptHost}/npm/@clerk/clerk-js@${version}/dist/clerk.browser.js`;
 };
 
 export const clerkUiScriptUrl = (opts: LoadClerkUiScriptOptions) => {

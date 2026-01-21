@@ -165,11 +165,10 @@ describe('clerkJsScriptUrl()', () => {
     expect(result).toBe(`https://example.clerk.com/npm/@clerk/clerk-js@${jsPackageMajorVersion}/dist/clerk.browser.js`);
   });
 
-  test('includes clerkJSVariant in URL when provided', () => {
+  test('ignores deprecated clerkJSVariant option', () => {
     const result = clerkJsScriptUrl({ publishableKey: mockProdPublishableKey, clerkJSVariant: 'headless' });
-    expect(result).toBe(
-      `https://example.clerk.com/npm/@clerk/clerk-js@${jsPackageMajorVersion}/dist/clerk.headless.browser.js`,
-    );
+    // clerkJSVariant is deprecated and should be ignored - always returns the standard browser bundle
+    expect(result).toBe(`https://example.clerk.com/npm/@clerk/clerk-js@${jsPackageMajorVersion}/dist/clerk.browser.js`);
   });
 
   test('uses provided clerkJSVersion', () => {
