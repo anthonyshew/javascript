@@ -7,6 +7,7 @@ import { IsomorphicClerk } from '../isomorphicClerk';
 vi.mock('@clerk/shared/loadClerkJsScript', () => ({
   loadClerkJsScript: vi.fn().mockResolvedValue(null),
   loadClerkUiScript: vi.fn().mockResolvedValue(null),
+  shouldPrefetchClerkUi: vi.fn().mockReturnValue(true),
 }));
 
 describe('isomorphicClerk', () => {
