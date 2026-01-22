@@ -44,7 +44,7 @@ function ClerkScript(props: ClerkScriptProps) {
 }
 
 export function ClerkScripts({ router }: { router: ClerkScriptProps['router'] }) {
-  const { publishableKey, clerkJSUrl, clerkJSVersion, nonce, prefetchUI } = useClerkNextOptions();
+  const { publishableKey, clerkJSUrl, clerkJSVersion, clerkUiUrl, nonce, prefetchUI } = useClerkNextOptions();
   const { domain, proxyUrl } = useClerk();
 
   if (!publishableKey) {
@@ -55,6 +55,7 @@ export function ClerkScripts({ router }: { router: ClerkScriptProps['router'] })
     publishableKey,
     clerkJSUrl,
     clerkJSVersion,
+    clerkUiUrl,
     nonce,
     domain,
     proxyUrl,
