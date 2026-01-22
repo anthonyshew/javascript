@@ -17,28 +17,27 @@ describe('ClerkProvider', () => {
     });
   });
 
-  describe('ui', () => {
+  describe('prefetchUI', () => {
     const defaultProps = { children: '' };
 
-    it('accepts false to disable UI loading', () => {
-      expectTypeOf({ ...defaultProps, ui: false as const }).toMatchTypeOf<ClerkProviderProps>();
+    it('accepts false to disable UI prefetching', () => {
+      expectTypeOf({ ...defaultProps, prefetchUI: false as const }).toMatchTypeOf<ClerkProviderProps>();
     });
 
-    it('accepts undefined for default UI loading', () => {
-      expectTypeOf({ ...defaultProps, ui: undefined }).toMatchTypeOf<ClerkProviderProps>();
+    it('accepts undefined for default UI prefetching', () => {
+      expectTypeOf({ ...defaultProps, prefetchUI: undefined }).toMatchTypeOf<ClerkProviderProps>();
+    });
+  });
+
+  describe('clerkUiUrl', () => {
+    const defaultProps = { children: '' };
+
+    it('accepts string URL for custom UI location', () => {
+      expectTypeOf({ ...defaultProps, clerkUiUrl: 'https://custom.com/ui.js' }).toMatchTypeOf<ClerkProviderProps>();
     });
 
-    it('accepts object with url and version options', () => {
-      expectTypeOf({ ...defaultProps, ui: { url: 'https://custom.com/ui.js' } }).toMatchTypeOf<ClerkProviderProps>();
-      expectTypeOf({ ...defaultProps, ui: { version: '1.0.0' } }).toMatchTypeOf<ClerkProviderProps>();
-      expectTypeOf({
-        ...defaultProps,
-        ui: { url: 'https://custom.com/ui.js', version: '1.0.0' },
-      }).toMatchTypeOf<ClerkProviderProps>();
-    });
-
-    it('accepts empty object', () => {
-      expectTypeOf({ ...defaultProps, ui: {} }).toMatchTypeOf<ClerkProviderProps>();
+    it('accepts undefined', () => {
+      expectTypeOf({ ...defaultProps, clerkUiUrl: undefined }).toMatchTypeOf<ClerkProviderProps>();
     });
   });
 
