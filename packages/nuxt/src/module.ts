@@ -67,7 +67,7 @@ export default defineNuxtModule<ModuleOptions>({
           // Using jsUrl/uiUrl instead of clerkJSUrl/clerkUiUrl to support
           // NUXT_PUBLIC_CLERK_JS_URL and NUXT_PUBLIC_CLERK_UI_URL env vars.
           jsUrl: options.clerkJSUrl,
-          uiUrl: (options as any).clerkUiUrl,
+          uiUrl: options.clerkUiUrl,
           clerkJSVersion: options.clerkJSVersion,
           // prefetchUI config: can be false or undefined
           prefetchUI: options.prefetchUI,

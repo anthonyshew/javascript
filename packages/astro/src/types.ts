@@ -32,6 +32,10 @@ type AstroClerkIntegrationParams<TUi extends Ui = Ui> = Without<
     clerkJSUrl?: string;
     clerkJSVersion?: string;
     /**
+     * The URL that `@clerk/ui` should be hot-loaded from.
+     */
+    clerkUiUrl?: string;
+    /**
      * Controls prefetching of the `@clerk/ui` script.
      * - `false` - Skip prefetching the UI (for custom UIs using Control Components)
      * - `undefined` (default) - Prefetch UI normally

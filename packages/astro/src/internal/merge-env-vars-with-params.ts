@@ -39,7 +39,7 @@ const mergeEnvVarsWithParams = (params?: AstroClerkIntegrationParams & { publish
     clerkUiUrl: paramClerkUiUrl,
     prefetchUI: paramPrefetchUI,
     ...rest
-  } = params || {} as any;
+  } = params || {};
 
   return {
     signInUrl: paramSignIn || import.meta.env.PUBLIC_CLERK_SIGN_IN_URL,

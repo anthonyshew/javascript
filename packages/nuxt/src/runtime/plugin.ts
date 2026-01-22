@@ -23,7 +23,7 @@ export default defineNuxtPlugin(nuxtApp => {
     ...clerkConfig,
     // Map jsUrl/uiUrl to clerkJSUrl/clerkUiUrl as expected by the Vue plugin
     clerkJSUrl: clerkConfig.jsUrl,
-    clerkUiUrl: (clerkConfig as any).uiUrl,
+    clerkUiUrl: clerkConfig.uiUrl,
     sdkMetadata: {
       name: PACKAGE_NAME,
       version: PACKAGE_VERSION,
