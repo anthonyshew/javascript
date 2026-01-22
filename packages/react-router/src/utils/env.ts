@@ -19,6 +19,7 @@ export const getPublicEnvVariables = (context: AppLoadContext | undefined) => {
     signUpUrl: getValue('CLERK_SIGN_UP_URL'),
     clerkJsUrl: getValue('CLERK_JS_URL'),
     clerkJsVersion: getValue('CLERK_JS_VERSION'),
+    clerkUiUrl: getValue('CLERK_UI_URL'),
     prefetchUI: prefetchUIDisabled ? false : undefined,
     telemetryDisabled: isTruthy(getValue('CLERK_TELEMETRY_DISABLED')),
     telemetryDebug: isTruthy(getValue('CLERK_TELEMETRY_DEBUG')),
