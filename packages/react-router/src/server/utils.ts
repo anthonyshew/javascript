@@ -95,6 +95,7 @@ export function getResponseClerkState(requestState: RequestStateWithRedirectUrls
     __clerk_debug: debugRequestState(requestState),
     __clerkJSUrl: envVars.clerkJsUrl,
     __clerkJSVersion: envVars.clerkJsVersion,
+    __clerkUiUrl: envVars.clerkUiUrl,
     __prefetchUI: envVars.prefetchUI,
     __telemetryDisabled: envVars.telemetryDisabled,
     __telemetryDebug: envVars.telemetryDebug,

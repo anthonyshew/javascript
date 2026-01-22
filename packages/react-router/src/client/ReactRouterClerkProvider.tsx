@@ -63,6 +63,7 @@ function ClerkProviderBase<TUi extends Ui = Ui>({ children, ...rest }: ClerkProv
     __signUpFallbackRedirectUrl,
     __clerkJSUrl,
     __clerkJSVersion,
+    __clerkUiUrl,
     __prefetchUI,
     __telemetryDisabled,
     __telemetryDebug,
@@ -91,6 +92,7 @@ function ClerkProviderBase<TUi extends Ui = Ui>({ children, ...rest }: ClerkProv
     signUpFallbackRedirectUrl: __signUpFallbackRedirectUrl,
     clerkJSUrl: __clerkJSUrl,
     clerkJSVersion: __clerkJSVersion,
+    clerkUiUrl: __clerkUiUrl,
     prefetchUI: __prefetchUI,
     telemetry: {
       disabled: __telemetryDisabled,
