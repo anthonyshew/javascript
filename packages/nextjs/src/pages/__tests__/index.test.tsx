@@ -29,15 +29,15 @@ describe('ClerkProvider', () => {
     });
   });
 
-  describe('clerkUiUrl', () => {
+  describe('clerkUIUrl', () => {
     const defaultProps = { children: '' };
 
     it('accepts string URL for custom UI location', () => {
-      expectTypeOf({ ...defaultProps, clerkUiUrl: 'https://custom.com/ui.js' }).toMatchTypeOf<ClerkProviderProps>();
+      expectTypeOf({ ...defaultProps, clerkUIUrl: 'https://custom.com/ui.js' }).toMatchTypeOf<ClerkProviderProps>();
     });
 
     it('accepts undefined', () => {
-      expectTypeOf({ ...defaultProps, clerkUiUrl: undefined }).toMatchTypeOf<ClerkProviderProps>();
+      expectTypeOf({ ...defaultProps, clerkUIUrl: undefined }).toMatchTypeOf<ClerkProviderProps>();
     });
   });
 

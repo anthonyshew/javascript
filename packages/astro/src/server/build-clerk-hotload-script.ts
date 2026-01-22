@@ -35,7 +35,7 @@ function buildClerkHotloadScript(locals: APIContext['locals']) {
   }
 
   const clerkUiScriptSrc = clerkUiScriptUrl({
-    clerkUiUrl: env.clerkUiUrl,
+    clerkUIUrl: env.clerkUIUrl,
     domain,
     proxyUrl,
     publishableKey,

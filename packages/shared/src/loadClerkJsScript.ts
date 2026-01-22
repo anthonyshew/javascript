@@ -37,7 +37,7 @@ export const shouldPrefetchClerkUi = (prefetchUI: boolean | undefined): boolean 
 
 export type LoadClerkUiScriptOptions = {
   publishableKey: string;
-  clerkUiUrl?: string;
+  clerkUIUrl?: string;
   clerkUiVersion?: string;
   proxyUrl?: string;
   domain?: string;
@@ -236,10 +236,10 @@ export const clerkJsScriptUrl = (opts: LoadClerkJsScriptOptions) => {
 };
 
 export const clerkUiScriptUrl = (opts: LoadClerkUiScriptOptions) => {
-  const { clerkUiUrl, clerkUiVersion, proxyUrl, domain, publishableKey } = opts;
+  const { clerkUIUrl, clerkUiVersion, proxyUrl, domain, publishableKey } = opts;
 
-  if (clerkUiUrl) {
-    return clerkUiUrl;
+  if (clerkUIUrl) {
+    return clerkUIUrl;
   }
 
   const scriptHost = buildScriptHost({ publishableKey, proxyUrl, domain });

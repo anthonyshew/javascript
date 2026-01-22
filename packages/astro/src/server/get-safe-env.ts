@@ -34,7 +34,7 @@ function getSafeEnv(context: ContextOrLocals) {
     signUpUrl: getContextEnvVar('PUBLIC_CLERK_SIGN_UP_URL', context),
     clerkJsUrl: getContextEnvVar('PUBLIC_CLERK_JS_URL', context),
     clerkJsVersion: getContextEnvVar('PUBLIC_CLERK_JS_VERSION', context),
-    clerkUiUrl: getContextEnvVar('PUBLIC_CLERK_UI_URL', context),
+    clerkUIUrl: getContextEnvVar('PUBLIC_CLERK_UI_URL', context),
     prefetchUI: prefetchUIDisabled ? false : undefined,
     apiVersion: getContextEnvVar('CLERK_API_VERSION', context),
     apiUrl: getContextEnvVar('CLERK_API_URL', context),
